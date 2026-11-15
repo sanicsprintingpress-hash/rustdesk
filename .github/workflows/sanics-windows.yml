@@ -100,6 +100,9 @@ jobs:
           fi
 
       - name: Build app
+        env:
+          SANICS_RENDEZVOUS_SERVER: ${{ vars.SANICS_SERVER }}
+          SANICS_RS_KEY: ${{ vars.SANICS_KEY }}
         run: |
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           mv ./flutter/build/windows/x64/runner/Release ./rustdesk
